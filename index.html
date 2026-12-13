@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Brooke Bliss | Portfolio</title>
+
+    <style>
+        body {
+            background-color: white;
+            color: #111111;
+            font-family: Georgia, serif;
+            margin: 0;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        h1 {
+            font-size: clamp(40px, 8vw, 80px);
+            font-weight: normal;
+            letter-spacing: 8px;
+            margin-bottom: 15px;
+        }
+
+        nav {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid black;
+            border-bottom: 1px solid black;
+        }
+
+        nav a {
+            color: black;
+            text-decoration: none;
+            letter-spacing: 3px;
+            margin: 0 15px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: gray;
+        }
+
+        .about {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        .portrait {
+            width: 350px;
+            max-width: 100%;
+        }
+
+        .bio {
+            flex: 1;
+            min-width: 250px;
+            line-height: 1.8;
+        }
+
+        h2 {
+            font-weight: normal;
+            font-size: 32px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            font-weight: normal;
+            font-size: 22px;
+            letter-spacing: 2px;
+        }
+
+        .resume {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 35px;
+            background-color: #f5f5f5;
+            border-top: 1px solid black;
+        }
+
+        .section {
+            padding: 20px 0;
+            border-bottom: 1px solid #cccccc;
+            line-height: 1.8;
+        }
+
+        li {
+            padding: 5px;
+        }
+
+        .button {
+            display: inline-block;
+            background: black;
+            color: white;
+            padding: 15px 25px;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid black;
+            letter-spacing: 3px;
+            font-size: 12px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="home">
+        <h1>BROOKE BLISS</h1>
+        <p>MARKETING | FASHION | CREATIVITY</p>
+    </header>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#resume">RESUME</a>
+        <a href="scratch.html">THE STYLE EDIT</a>
+    </nav>
+
+    <div class="about" id="about">
+
+        <img class="portrait" src="brooke.webp"
+        alt="Portrait of Brooke Bliss">
+
+        <div class="bio">
+            <h2>About Me</h2>
+
+            <p>Hi, I'm Brooke! I am currently studying
+            marketing at Brigham Young University.
+            I have a passion for fashion, creativity,
+            design, and connecting with people.</p>
+
+            <p>My experience in styling, sales, event
+            planning, and design has allowed me to
+            explore different creative and professional
+            interests. I look forward to continuing
+            my education and growing in the marketing
+            industry.</p>
+
+            <a class="button" href="#resume">
+                VIEW MY RESUME
+            </a>
+        </div>
+
+    </div>
+
+    <div class="resume" id="resume">
+
+        <h2>Resume</h2>
+
+        <div class="section">
+            <h3>Education</h3>
+            <strong>Brigham Young University</strong>
+            <p>Major: Marketing<br>
+            Expected Graduation: 2029</p>
+        </div>
+
+        <div class="section">
+            <h3>Professional Experience</h3>
+
+            <p><strong>Stylist</strong><br>
+            Brandy Melville</p>
+
+            <p><strong>Event Planner</strong><br>
+            Private Owner</p>
+
+            <p><strong>Sales Lead</strong><br>
+            Bliss Investment</p>
+
+            <p><strong>Designer</strong><br>
+            Boutique</p>
+        </div>
+
+        <div class="section">
+            <h3>Skills</h3>
+
+            <ul>
+                <li>Fashion styling</li>
+                <li>Creative design</li>
+                <li>Event planning and organization</li>
+                <li>Sales and customer service</li>
+                <li>Leadership and teamwork</li>
+                <li>Communication</li>
+                <li>Attention to detail</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer>
+        BROOKE BLISS | PERSONAL PORTFOLIO
+    </footer>
+
+</body>
+</html>

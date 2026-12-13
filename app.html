@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Outfit Edit</title>
+
+    <style>
+        body {
+            background: #ffffff;
+            color: #111111;
+            font-family: Georgia, serif;
+            margin: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: clamp(32px, 7vw, 65px);
+            font-weight: normal;
+            letter-spacing: 6px;
+            border-bottom: 2px solid black;
+            padding-bottom: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 30px;
+            border: 1px solid black;
+            background: #f7f7f7;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            font-family: Georgia, serif;
+            font-size: 16px;
+            background: white;
+            border: 1px solid black;
+        }
+
+        button {
+            background: black;
+            color: white;
+            padding: 15px;
+            width: 100%;
+            margin-top: 30px;
+            border: none;
+            font-family: Georgia, serif;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #444444;
+        }
+
+        #result {
+            margin-top: 30px;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        a {
+            color: black;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>THE OUTFIT EDIT</h1>
+    <p>Your personal styling assistant.</p>
+
+    <div class="container">
+
+        <label for="occasion">Occasion</label>
+        <select id="occasion">
+            <option>Everyday</option>
+            <option>Brunch</option>
+            <option>Date Night</option>
+            <option>Work</option>
+            <option>Formal</option>
+        </select>
+
+        <label for="weather">Weather</label>
+        <select id="weather">
+            <option>Warm</option>
+            <option>Cool</option>
+            <option>Cold</option>
+        </select>
+
+        <label for="style">Personal Style</label>
+        <select id="style">
+            <option>Classic</option>
+            <option>Minimalist</option>
+            <option>Chic</option>
+            <option>Casual</option>
+        </select>
+
+        <button onclick="generateOutfit()">
+            GENERATE MY OUTFIT
+        </button>
+
+        <div id="result" aria-live="polite"></div>
+
+    </div>
+
+    <a href="scratch.html">BACK TO THE STYLE EDIT</a>
+
+    <script>
+        function generateOutfit() {
+
+            let occasion = document.getElementById("occasion").value;
+            let weather = document.getElementById("weather").value;
+            let style = document.getElementById("style").value;
+
+            const outfits = {
+                "Everyday": ["Straight-leg jeans and a white tee", "Black trousers and a fitted top"],
+                "Brunch": ["A satin skirt and a classic blouse", "Wide-leg jeans and a striped top"],
+                "Date Night": ["A little black dress", "A satin midi skirt and an elegant top"],
+                "Work": ["Tailored trousers and a button-down", "A pencil skirt and a silk blouse"],
+                "Formal": ["An elegant black maxi dress", "A tailored evening suit"]
+            };
+
+            const layers = {
+                "Warm": "Keep layers light and breathable.",
+                "Cool": "Add a tailored blazer or trench coat.",
+                "Cold": "Add a long wool coat and warm layers."
+            };
+
+            const accessories = {
+                "Classic": "Gold jewelry and a structured handbag.",
+                "Minimalist": "Simple silver jewelry and a neutral bag.",
+                "Chic": "Statement sunglasses and an elegant handbag.",
+                "Casual": "Simple jewelry and a relaxed shoulder bag."
+            };
+
+            const shoes = {
+                "Classic": "Classic loafers",
+                "Minimalist": "Simple ballet flats",
+                "Chic": "Pointed-toe shoes",
+                "Casual": "Clean white sneakers"
+            };
+
+            let choices = outfits[occasion];
+            let outfit = choices[Math.floor(Math.random() * choices.length)];
+
+            let footwear = occasion === "Formal"
+                ? "Elegant dress shoes"
+                : shoes[style];
+
+            if (weather === "Cold") {
+                footwear = "Classic leather boots";
+            }
+
+            document.getElementById("result").innerHTML =
+                "<h2>Your Curated Look</h2>" +
+                "<strong>Outfit:</strong> " + outfit + "<br><br>" +
+                "<strong>Styling:</strong> " + layers[weather] + "<br><br>" +
+                "<strong>Accessories:</strong> " + accessories[style] + "<br><br>" +
+                "<strong>Shoes:</strong> " + footwear;
+        }
+    </script>
+
+</body>
+</html>
